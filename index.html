@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBT — Asesmen Sumatif Akhir Semester 2026 | SRMA 3 Tebing Tinggi</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2744;
+    --navy2: #1a3a5c;
+    --blue: #1e5fa8;
+    --blue-light: #3b82c4;
+    --gold: #c9922a;
+    --gold-light: #f0b942;
+    --cream: #fdf8f0;
+    --white: #ffffff;
+    --gray-100: #f4f6f9;
+    --gray-200: #e8ecf2;
+    --gray-400: #9baabf;
+    --gray-600: #5a6e8a;
+    --gray-800: #2d3f58;
+    --green: #1a7a4a;
+    --green-light: #e6f5ee;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(15,39,68,.10);
+    --shadow-lg: 0 8px 32px rgba(15,39,68,.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--gray-100); color: var(--navy); min-height: 100vh; }
+
+  /* ====== LOGIN PAGE ====== */
+  #loginPage {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 55%, #1b4a78 100%);
+    position: relative; overflow: hidden;
+  }
+  #loginPage::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .login-header {
+    padding: 32px 40px 0;
+    display: flex; align-items: center; gap: 14px;
+    animation: fadeDown .6s ease both;
+  }
+  .login-logo {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; box-shadow: 0 4px 16px rgba(201,146,42,.35);
+  }
+  .login-header-text h1 { font-size: 15px; font-weight: 700; color: var(--white); letter-spacing: .5px; }
+  .login-header-text p { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 2px; }
+  .login-center {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 32px 20px;
+  }
+  .login-card {
+    background: var(--white); border-radius: 20px;
+    box-shadow: var(--shadow-lg); width: 100%; max-width: 460px;
+    overflow: hidden; animation: fadeUp .7s ease .1s both;
+  }
+  .login-card-top {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+    padding: 28px 32px; text-align: center;
+  }
+  .login-card-top h2 { font-family: 'Lora', serif; font-size: 20px; color: var(--white); font-weight: 600; }
+  .login-card-top p { font-size: 12.5px; color: rgba(255,255,255,.75); margin-top: 4px; }
+  .login-card-body { padding: 28px 32px 32px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--gray-600); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 11px 14px; border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius); font-family: inherit; font-size: 14px; color: var(--navy);
+    transition: border .2s, box-shadow .2s; background: var(--cream);
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,95,168,.12);
+  }
+  .btn-start {
+    width: 100%; padding: 13px; border: none; border-radius: var(--radius);
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    color: var(--navy); font-family: inherit; font-size: 15px; font-weight: 700;
+    cursor: pointer; letter-spacing: .3px; margin-top: 6px;
+    box-shadow: 0 4px 16px rgba(201,146,42,.35);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,146,42,.45); }
+  .btn-start:active { transform: translateY(0); }
+  .login-note { text-align: center; font-size: 11.5px; color: var(--gray-400); margin-top: 14px; }
+
+  /* ====== EXAM PAGE ====== */
+  #examPage { display: none; flex-direction: column; height: 100vh; overflow: hidden; }
+
+  /* Header */
+  .exam-header {
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy2) 100%);
+    padding: 0 16px; height: 52px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0; box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    z-index: 10;
+  }
+  .exam-header-left { display: flex; align-items: center; gap: 10px; }
+  .exam-header-logo { font-size: 18px; }
+  .exam-header-title { font-size: 12.5px; font-weight: 600; color: var(--white); line-height: 1.35; }
+  .exam-header-title span { font-size: 10.5px; font-weight: 400; color: rgba(255,255,255,.6); display: block; }
+  .exam-header-right { display: flex; align-items: center; gap: 12px; }
+  .student-badge {
+    background: rgba(255,255,255,.1); border-radius: 20px;
+    padding: 4px 12px; font-size: 11.5px; color: rgba(255,255,255,.85);
+  }
+  .timer-wrap {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    border-radius: 20px; padding: 5px 14px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .timer-icon { font-size: 13px; }
+  .timer-text { font-size: 14px; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .timer-wrap.urgent { background: linear-gradient(135deg, #e74c3c 0%, #ff6b6b 100%); animation: pulse 1s infinite; }
+  .timer-wrap.urgent .timer-text { color: white; }
+  @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+
+  /* Body */
+  .exam-body { display: flex; flex: 1; overflow: hidden; }
+
+  /* LEFT: Question Numbers — 20% */
+  .qnum-panel {
+    width: 20%; min-width: 140px; max-width: 200px;
+    background: var(--white); border-right: 1px solid var(--gray-200);
+    display: flex; flex-direction: column; overflow: hidden;
+    flex-shrink: 0;
+  }
+  .qnum-header {
+    padding: 10px 12px 8px;
+    border-bottom: 1px solid var(--gray-200);
+    font-size: 10px; font-weight: 700; color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: .5px;
+    background: var(--gray-100);
+  }
+  .qnum-section-label {
+    padding: 6px 12px 3px;
+    font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .4px; color: var(--gray-400);
+  }
+  .qnum-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 4px; padding: 4px 8px;
+  }
+  .qnum-btn {
+    aspect-ratio: 1; border: 1.5px solid var(--gray-200);
+    border-radius: 6px; background: var(--white);
+    font-size: 10px; font-weight: 600; color: var(--gray-600);
+    cursor: pointer; transition: all .15s; display: flex;
+    align-items: center; justify-content: center;
+  }
+  .qnum-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .qnum-btn.answered { background: var(--green-light); border-color: var(--green); color: var(--green); }
+  .qnum-btn.current { background: var(--blue); border-color: var(--blue); color: white; }
+  .qnum-btn.essay { border-style: dashed; }
+  .qnum-btn.answered.essay { background: #e8f0fe; border-color: #4a90d9; color: #2c5fa8; }
+  .qnum-scroll { overflow-y: auto; flex: 1; padding-bottom: 8px; }
+  .qnum-legend {
+    padding: 8px 10px; border-top: 1px solid var(--gray-200);
+    background: var(--gray-100);
+  }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 9px; color: var(--gray-600); margin-bottom: 3px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+  /* RIGHT: Main content — 80% */
+  .exam-main {
+    flex: 1; display: flex; flex-direction: column; overflow: hidden;
+    background: var(--gray-100);
+  }
+
+  /* Content area: splits vertically */
+  .exam-content {
+    flex: 1; display: flex; flex-direction: column; overflow: hidden;
+  }
+
+  /* Stimulus — 40% */
+  .stimulus-area {
+    height: 40%; min-height: 120px;
+    background: var(--white); border-bottom: 1px solid var(--gray-200);
+    overflow-y: auto; padding: 14px 20px;
+    flex-shrink: 0;
+  }
+  .stimulus-label {
+    font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .5px; color: var(--blue); margin-bottom: 6px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .stimulus-label::after { content: ''; flex: 1; height: 1px; background: var(--gray-200); }
+  .stimulus-text {
+    font-family: 'Lora', serif; font-size: 13px; line-height: 1.75;
+    color: var(--gray-800); font-style: italic;
+    background: var(--cream); border-left: 3px solid var(--blue);
+    padding: 12px 14px; border-radius: 0 8px 8px 0;
+  }
+  .no-stimulus {
+    display: flex; align-items: center; justify-content: center;
+    height: 100%; color: var(--gray-400); font-size: 12px;
+    gap: 6px;
+  }
+
+  /* Question + Options — 50% */
+  .qbody-area {
+    height: 50%; min-height: 120px;
+    display: flex; flex-direction: column; overflow: hidden;
+    flex-shrink: 0;
+  }
+  /* Question text — 30% of total (= ~38% of qbody) */
+  .question-text-area {
+    flex: 0 0 38%; overflow-y: auto;
+    padding: 12px 20px 8px;
+    background: var(--white); border-bottom: 1px solid var(--gray-200);
+  }
+  .question-number-badge {
+    display: inline-block; background: var(--blue); color: white;
+    font-size: 10px; font-weight: 700; padding: 2px 9px;
+    border-radius: 20px; margin-bottom: 6px;
+  }
+  .question-text {
+    font-size: 13.5px; font-weight: 500; line-height: 1.65; color: var(--navy);
+    white-space: pre-line;
+  }
+  /* Options — remaining */
+  .options-area {
+    flex: 1; overflow-y: auto;
+    padding: 10px 20px; background: var(--gray-100);
+  }
+  .option-btn {
+    display: flex; align-items: flex-start; gap: 10px;
+    width: 100%; padding: 9px 13px; border-radius: var(--radius);
+    border: 1.5px solid var(--gray-200); background: var(--white);
+    cursor: pointer; text-align: left; margin-bottom: 6px;
+    transition: all .15s; font-family: inherit;
+  }
+  .option-btn:hover { border-color: var(--blue-light); background: #f0f6ff; }
+  .option-btn.selected { border-color: var(--blue); background: #e8f0fb; box-shadow: 0 0 0 2px rgba(30,95,168,.15); }
+  .option-label {
+    flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--gray-200); font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; color: var(--gray-600);
+    transition: all .15s;
+  }
+  .option-btn.selected .option-label { background: var(--blue); color: white; }
+  .option-text { font-size: 13px; line-height: 1.55; color: var(--gray-800); padding-top: 1px; }
+  /* Essay textarea */
+  .essay-area { padding: 10px 20px; flex: 1; overflow-y: auto; background: var(--gray-100); }
+  .essay-prompt { font-size: 12px; color: var(--gray-600); margin-bottom: 8px; font-style: italic; }
+  .essay-rubric {
+    font-size: 11px; color: var(--blue); background: #e8f0fb;
+    border-radius: 6px; padding: 7px 10px; margin-bottom: 8px;
+  }
+  .essay-textarea {
+    width: 100%; min-height: 100px; padding: 10px 12px;
+    border: 1.5px solid var(--gray-200); border-radius: var(--radius);
+    font-family: inherit; font-size: 13px; line-height: 1.65; color: var(--navy);
+    resize: vertical; background: var(--white); outline: none;
+    transition: border .2s;
+  }
+  .essay-textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,95,168,.1); }
+
+  /* Navigation — 10% */
+  .nav-area {
+    height: 10%; min-height: 52px;
+    background: var(--white); border-top: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; flex-shrink: 0;
+    gap: 10px;
+  }
+  .nav-btn {
+    padding: 7px 18px; border-radius: var(--radius);
+    border: 1.5px solid var(--gray-200); background: var(--white);
+    font-family: inherit; font-size: 12.5px; font-weight: 600; color: var(--gray-600);
+    cursor: pointer; transition: all .15s; display: flex; align-items: center; gap: 5px;
+  }
+  .nav-btn:hover { border-color: var(--blue); color: var(--blue); background: #f0f6ff; }
+  .nav-btn:disabled { opacity: .35; cursor: not-allowed; }
+  .nav-btn.primary { background: var(--blue); border-color: var(--blue); color: white; }
+  .nav-btn.primary:hover { background: var(--blue-light); border-color: var(--blue-light); }
+  .nav-center-info { font-size: 11px; color: var(--gray-400); text-align: center; }
+  .btn-finish {
+    padding: 7px 20px; border-radius: var(--radius); border: none;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    font-family: inherit; font-size: 12.5px; font-weight: 700; color: var(--navy);
+    cursor: pointer; box-shadow: 0 2px 8px rgba(201,146,42,.3);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn-finish:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(201,146,42,.45); }
+
+  /* ====== RESULT PAGE ====== */
+  #resultPage {
+    display: none; min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+    padding: 32px 20px; overflow-y: auto;
+  }
+  .result-card {
+    max-width: 700px; margin: 0 auto;
+    background: var(--white); border-radius: 20px;
+    overflow: hidden; box-shadow: var(--shadow-lg);
+    animation: fadeUp .5s ease both;
+  }
+  .result-top {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+    padding: 28px 32px; text-align: center;
+  }
+  .result-top h2 { font-family: 'Lora', serif; font-size: 20px; color: white; font-weight: 600; }
+  .result-top p { font-size: 12.5px; color: rgba(255,255,255,.75); margin-top: 4px; }
+  .score-circle {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: white; margin: 20px auto 8px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,.15);
+  }
+  .score-num { font-size: 32px; font-weight: 700; color: var(--navy); line-height: 1; }
+  .score-label { font-size: 10px; color: var(--gray-400); margin-top: 2px; }
+  .result-body { padding: 24px 28px; }
+  .result-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-bottom: 1px solid var(--gray-200); font-size: 13.5px;
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-row strong { color: var(--navy); }
+  .result-row span { color: var(--gray-600); }
+  .result-stat-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 20px 0;
+  }
+  .stat-box {
+    background: var(--gray-100); border-radius: var(--radius);
+    padding: 14px; text-align: center;
+  }
+  .stat-box .val { font-size: 22px; font-weight: 700; color: var(--navy); }
+  .stat-box .lbl { font-size: 10px; color: var(--gray-400); margin-top: 2px; }
+  .stat-box.good { background: var(--green-light); }
+  .stat-box.good .val { color: var(--green); }
+  .stat-box.bad { background: var(--red-light); }
+  .stat-box.bad .val { color: var(--red); }
+  .sheets-status {
+    background: var(--green-light); border-radius: var(--radius);
+    padding: 10px 14px; display: flex; align-items: center; gap: 8px;
+    font-size: 12.5px; color: var(--green); margin-top: 14px;
+  }
+  .sheets-status.error { background: var(--red-light); color: var(--red); }
+  .sheets-status.loading { background: #e8f0fb; color: var(--blue); }
+
+  /* ====== MODAL ====== */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center;
+    animation: fadeIn .2s;
+  }
+  .modal {
+    background: white; border-radius: 16px; width: 90%; max-width: 400px;
+    padding: 28px; box-shadow: var(--shadow-lg); text-align: center;
+    animation: scaleIn .2s ease;
+  }
+  .modal-icon { font-size: 40px; margin-bottom: 12px; }
+  .modal h3 { font-size: 17px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .modal p { font-size: 13px; color: var(--gray-600); line-height: 1.6; margin-bottom: 20px; }
+  .modal-btns { display: flex; gap: 10px; }
+  .modal-btns button {
+    flex: 1; padding: 10px; border-radius: var(--radius); border: none;
+    font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    transition: opacity .15s;
+  }
+  .modal-btns button:hover { opacity: .85; }
+  .modal-cancel { background: var(--gray-200); color: var(--gray-600); }
+  .modal-confirm { background: var(--blue); color: white; }
+  .modal-confirm.danger { background: var(--red); }
+
+  /* ====== ANIMATIONS ====== */
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes scaleIn { from{opacity:0;transform:scale(.92)} to{opacity:1;transform:scale(1)} }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gray-400); }
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN PAGE ===================== -->
+<div id="loginPage">
+  <div class="login-header">
+    <div class="login-logo">🎓</div>
+    <div class="login-header-text">
+      <h1>SRMA 3 Tebing Tinggi</h1>
+      <p>Sistem Ujian Berbasis Komputer (CBT)</p>
+    </div>
+  </div>
+  <div class="login-center">
+    <div class="login-card">
+      <div class="login-card-top">
+        <h2>Asesmen Sumatif Akhir Semester</h2>
+        <p>Bahasa Inggris &nbsp;|&nbsp; Tahun Pelajaran 2025/2026</p>
+      </div>
+      <div class="login-card-body">
+        <div class="form-group">
+          <label>Nama Lengkap Peserta</label>
+          <input type="text" id="inputNama" placeholder="Tulis nama lengkap Anda" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>Kelas</label>
+          <select id="inputKelas">
+            <option value="">-- Pilih Kelas --</option>
+            <option>X-1</option><option>X-2</option><option>X-3</option>
+            <option>X-4</option><option>X-5</option><option>X-6</option>
+            <option>XI-1</option><option>XI-2</option><option>XI-3</option>
+            <option>XI-4</option><option>XI-5</option><option>XI-6</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tanggal Ujian</label>
+          <input type="date" id="inputTanggal">
+        </div>
+        <button class="btn-start" onclick="startExam()">▶ &nbsp;Mulai Ujian</button>
+        <p class="login-note">⏱ Waktu ujian: <strong>90 menit</strong> &nbsp;|&nbsp; 45 PG + 5 Essay &nbsp;|&nbsp; 50 Soal</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EXAM PAGE ===================== -->
+<div id="examPage">
+  <div class="exam-header">
+    <div class="exam-header-left">
+      <div class="exam-header-logo">🎓</div>
+      <div class="exam-header-title">
+        Asesmen Sumatif Akhir Semester 2026
+        <span>SRMA 3 Tebing Tinggi — Bahasa Inggris</span>
+      </div>
+    </div>
+    <div class="exam-header-right">
+      <div class="student-badge" id="studentBadge">–</div>
+      <div class="timer-wrap" id="timerWrap">
+        <span class="timer-icon">⏱</span>
+        <span class="timer-text" id="timerText">90:00</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="exam-body">
+    <!-- LEFT: Question Numbers -->
+    <div class="qnum-panel">
+      <div class="qnum-header">📋 Nomor Soal</div>
+      <div class="qnum-scroll" id="qnumScroll"></div>
+      <div class="qnum-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div> Soal Aktif</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div> Sudah Dijawab</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--gray-200)"></div> Belum Dijawab</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Exam Content -->
+    <div class="exam-main">
+      <div class="exam-content">
+        <!-- Stimulus 40% -->
+        <div class="stimulus-area" id="stimulusArea">
+          <div class="no-stimulus">📄 Tidak ada teks pemantik untuk soal ini</div>
+        </div>
+
+        <!-- Question + Options 50% -->
+        <div class="qbody-area" id="qbodyArea">
+          <div class="question-text-area" id="questionTextArea">
+            <div class="question-text" id="questionText"></div>
+          </div>
+          <div class="options-area" id="optionsArea"></div>
+        </div>
+      </div>
+
+      <!-- Navigation 10% -->
+      <div class="nav-area">
+        <button class="nav-btn" id="btnPrev" onclick="navigate(-1)">◀ Sebelumnya</button>
+        <div class="nav-center-info" id="navInfo">Soal 1 dari 50</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="nav-btn primary" id="btnNext" onclick="navigate(1)">Selanjutnya ▶</button>
+          <button class="btn-finish" id="btnFinish" style="display:none" onclick="confirmFinish()">✔ Akhiri Ujian</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== RESULT PAGE ===================== -->
+<div id="resultPage">
+  <div class="result-card">
+    <div class="result-top">
+      <h2>Hasil Ujian</h2>
+      <p>Asesmen Sumatif Akhir Semester 2026 — SRMA 3 Tebing Tinggi</p>
+      <div class="score-circle">
+        <div class="score-num" id="scoreNum">–</div>
+        <div class="score-label">NILAI PG</div>
+      </div>
+    </div>
+    <div class="result-body">
+      <div class="result-stat-grid">
+        <div class="stat-box good" id="statBenar"><div class="val">–</div><div class="lbl">Benar</div></div>
+        <div class="stat-box bad" id="statSalah"><div class="val">–</div><div class="lbl">Salah/Kosong</div></div>
+        <div class="stat-box" id="statEssay"><div class="val">–</div><div class="lbl">Essay Dijawab</div></div>
+      </div>
+      <div class="result-row"><strong>Nama Peserta</strong><span id="resNama">–</span></div>
+      <div class="result-row"><strong>Kelas</strong><span id="resKelas">–</span></div>
+      <div class="result-row"><strong>Tanggal Ujian</strong><span id="resTanggal">–</span></div>
+      <div class="result-row"><strong>Waktu Selesai</strong><span id="resWaktu">–</span></div>
+      <div class="result-row"><strong>Jawaban Essay</strong><span style="font-size:11px;color:var(--gray-400)">Dinilai oleh guru</span></div>
+      <div id="sheetsStatus" class="sheets-status loading">⏳ Mengirim data ke Google Sheets...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="modalOverlay" class="modal-overlay" style="display:none">
+  <div class="modal">
+    <div class="modal-icon" id="modalIcon">⚠️</div>
+    <h3 id="modalTitle">Konfirmasi</h3>
+    <p id="modalMsg">Apakah Anda yakin?</p>
+    <div class="modal-btns">
+      <button class="modal-cancel" id="modalCancel" onclick="closeModal()">Batal</button>
+      <button class="modal-confirm" id="modalConfirm">Ya, Akhiri</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// GOOGLE SHEETS CONFIG — GANTI DENGAN URL WEB APP ANDA
+// ============================================================
+const SHEETS_URL = "https://script.google.com/macros/s/AKfycbyelYXNQaNDiHyY3xQ6xRu19Ctl2ncQy5qlooJF7S8yrTX2so6XCiOxaJjmrwHdoDwt/exec";
+// Instruksi setup Google Sheets ada di bawah script ini
+
+// ============================================================
+// DATA SOAL (45 PG + 5 ESSAY)
+// ============================================================
+const stimuli = {
+  "1-3": {
+    label: "Teks Pemantik (Soal 1–3)",
+    text: `Last Sunday, I went to the market with my mother. First, we bought some vegetables. Then, we looked for fresh fish. After that, we stopped at a fruit stall before going home. It was a simple but enjoyable morning.`
+  },
+  "4-6": {
+    label: "Teks Pemantik (Soal 4–6)",
+    text: `Last month, Dina had an exciting experience. In the morning, she woke up early and prepared her bag. Next, her father drove her to the bus station. After that, she boarded the bus to visit her grandmother in the village. When she arrived, her grandmother welcomed her with warm food. It was the best day of her holiday.`
+  },
+  "9-11": {
+    label: "Teks Pemantik (Soal 9–11) — Legend: Baru Klinthing",
+    text: `[1] Once upon a time, in a small village near a lake, lived a kind young man named Baru Klinthing.\n[2] One day, he discovered that the villagers were cruel and refused to share their food with strangers.\n[3] Angry at their selfishness, Baru Klinthing warned them of danger. The villagers ignored him.\n[4] Suddenly, water gushed from the ground and flooded the entire village. Only the kind ones survived.\n[5] From that day, the lake was known as Rawa Pening, a reminder of the villagers' greed.`
+  },
+  "12-15": {
+    label: "Teks Pemantik (Soal 12–15) — Fable: The Lion and the Mouse",
+    text: `A lion was once caught in a hunter's trap. A tiny mouse saw the lion and decided to help. The mouse gnawed the ropes until the lion was free. The lion, who had laughed at the mouse before, thanked him sincerely. "Even a small creature can be a great helper," said the lion.`
+  },
+  "19-32": {
+    label: "Teks Pemantik (Soal 19–32) — Analytical Exposition: Social Media",
+    text: `[1] Social media has become an inseparable part of teenagers' daily lives. However, its excessive use brings more harm than good to their academic performance and mental well-being.\n[2] First, spending too much time on social media reduces study hours. Research shows students who use social media more than three hours daily score 15% lower on average in national exams.\n[3] Furthermore, social media exposes teenagers to unrealistic beauty standards and cyberbullying, which significantly increases rates of anxiety and low self-esteem among youth.\n[4] For these reasons, the use of social media among teenagers should be strictly regulated. Schools and parents must work together to set healthy digital boundaries.`
+  },
+  "33-39": {
+    label: "Teks Pemantik (Soal 33–39) — Fill in the Blank",
+    text: `[1] Regular physical activity is essential for maintaining good health.\n[2] _______, exercise helps to strengthen the immune system, making the body more resistant to diseases.\n[3] _______, it improves mental health by reducing stress hormones such as cortisol.\n[4] This is supported by a study from the WHO, which found that adults who exercise 30 minutes daily report significantly lower levels of depression.\n[5] _______, everyone should make exercise a daily habit for a healthier and longer life.`
+  },
+  "40-42": {
+    label: "Teks Pemantik (Soal 40–42) — Teks dengan Kesalahan Kohesi",
+    text: `[1] School uniforms should be mandatory for all students.\n[2] However, they create a sense of equality among students.\n[3] In contrast, research shows that uniforms reduce peer pressure related to fashion.\n[4] Therefore, uniforms are a great tradition in many countries.\n[5] For these reasons, school uniforms should remain compulsory in every school.`
+  },
+  "43-45": {
+    label: "Teks Pemantik (Soal 43–45)",
+    text: `[1] Learning English is important.\n[2] English is used everywhere.\n[3] I think people should learn English.\n[4] In conclusion, English is very important for everyone.`
+  },
+  "47": {
+    label: "Teks untuk Soal No. 47 — Fable: The Golden Goose",
+    text: `Long ago, a poor farmer found a golden egg in his henhouse. Every morning, the hen laid one golden egg. The farmer became rich but grew impatient. He wanted all the gold at once, so he killed the hen. Inside, he found nothing. He had destroyed the source of his wealth with his own greed.`
+  },
+  "48": {
+    label: "Teks untuk Soal No. 48 — Smartphones in Classrooms",
+    text: `Smartphones should be banned from classrooms. To begin with, they distract students from lessons. A survey by Common Sense Media found that 72% of teachers believe phones negatively affect attention spans. Moreover, constant phone use reduces face-to-face communication skills. For these reasons, schools must implement a strict no-phone policy during class hours.`
+  }
+};
+
+function getStimulus(num) {
+  if (num >= 1 && num <= 3) return stimuli["1-3"];
+  if (num >= 4 && num <= 6) return stimuli["4-6"];
+  if (num >= 9 && num <= 11) return stimuli["9-11"];
+  if (num >= 12 && num <= 15) return stimuli["12-15"];
+  if (num >= 19 && num <= 32) return stimuli["19-32"];
+  if (num >= 33 && num <= 39) return stimuli["33-39"];
+  if (num >= 40 && num <= 42) return stimuli["40-42"];
+  if (num >= 43 && num <= 45) return stimuli["43-45"];
+  if (num === 47) return stimuli["47"];
+  if (num === 48) return stimuli["48"];
+  return null;
+}
+
+const questions = [
+  // 1-8: TP 4
+  { n:1, q:"Which sentence shows the FIRST thing the speaker did?", opts:["They stopped at a fruit stall.","They bought some vegetables.","They looked for fresh fish.","They went back home.","They enjoyed the morning."], ans:"B" },
+  { n:2, q:"The word 'then' in the text is used to show ...", opts:["the reason for an action","a contrast between two events","the sequence of events in order","the result of a previous event","a condition for something to happen"], ans:"C" },
+  { n:3, q:"Which of the following is an example of a simple past tense sentence?", opts:["She goes to the market every day.","We will visit the market tomorrow.","I went to the market with my mother.","They are walking around the market now.","He has been to the market before."], ans:"C" },
+  { n:4, q:"What did Dina do right after waking up?", opts:["She visited her grandmother.","She prepared her bag.","She boarded the bus.","She arrived at the village.","She ate warm food."], ans:"B" },
+  { n:5, q:"What is the correct order of events in the story?", opts:["Woke up — boarded bus — drove to station — arrived","Prepared bag — boarded bus — arrived — woke up","Woke up — prepared bag — drove to station — boarded bus — arrived","Drove to station — woke up — prepared bag — arrived","Arrived — woke up — prepared bag — boarded bus"], ans:"C" },
+  { n:6, q:"The phrase 'welcomed her with warm food' most likely means the grandmother ...", opts:["cooked food before Dina arrived","asked Dina to cook food","felt angry when Dina arrived","greeted Dina happily and gave her food","surprised Dina with an unexpected visit"], ans:"D" },
+  { n:7, q:"Rudi wants to tell his story in the correct order. Which sentence should come FIRST?", opts:["After that, we played football in the field.","Finally, we went home feeling tired but happy.","Then, my friend joined us for the game.","Last Saturday, I woke up early and called my friends.","Next, we walked to the field together."], ans:"D" },
+  { n:8, q:"Which sentence correctly uses past tense with a time connective to continue a personal story?", opts:["After that, I will go to the store.","Then, she goes to the market every morning.","Next, he is walking to the park.","After that, I walked to the nearest warung and bought lunch.","Then, they are going to visit their cousin."], ans:"D" },
+  // 9-18: TP 5
+  { n:9, q:"Which paragraph contains the ORIENTATION of the narrative text?", opts:["Paragraph [2]","Paragraph [3]","Paragraph [1]","Paragraph [4]","Paragraph [5]"], ans:"C" },
+  { n:10, q:"Which paragraph represents the COMPLICATION of the story?", opts:["Paragraph [1]","Paragraph [2] and [3]","Paragraph [4]","Paragraph [5]","Paragraph [1] and [5]"], ans:"B" },
+  { n:11, q:"Which language feature is typical of narrative texts?", opts:["Present tense verbs and passive voice","Simple past tense and action verbs","Future tense and modal verbs","Imperative sentences and direct commands","Comparative adjectives and data statistics"], ans:"B" },
+  { n:12, q:"What is the main purpose of this fable?", opts:["To describe the physical appearance of a lion","To entertain and convey a moral lesson about friendship and humility","To inform readers about how lions are hunted","To persuade readers to protect wild animals","To explain the scientific behavior of mice"], ans:"B" },
+  { n:13, q:"What did the mouse do to help the lion?", opts:["Warned the other animals about the trap","Brought a knife to cut the ropes","Chewed through the ropes to free the lion","Called a hunter to release the lion","Scared the hunter away from the trap"], ans:"C" },
+  { n:14, q:"The moral value of this story is ...", opts:["never trust animals in the forest","the strongest animal always wins","even the smallest being can make a great difference","a mouse should always avoid danger","lions are the most noble of all animals"], ans:"C" },
+  { n:15, q:"Based on the text, which statement is EXPLICITLY stated?", opts:["The mouse was afraid of the lion at first.","The lion had previously mocked the mouse.","The hunter set the trap near a river.","The lion escaped by breaking the trap himself.","Other animals came to help the lion."], ans:"B" },
+  { n:16, q:"A story that explains the origin of a place or natural event in a specific region is called a ...", opts:["fairy tale","fable","short story","legend","myth"], ans:"D" },
+  { n:17, q:"Which feature best distinguishes a FABLE from a FAIRY TALE?", opts:["Fables always begin with 'Once upon a time'","Fables feature animals as main characters that speak and carry moral lessons","Fables always have a happy ending with magic","Fables are stories about real historical figures","Fables describe supernatural events in the real world"], ans:"B" },
+  { n:18, q:"Read these two descriptions. Which one describes a LEGEND?\n   (P) A story about a princess cursed by a witch who is saved by true love's kiss.\n   (Q) A story explaining how Lake Toba was formed from a broken promise between a man and a magical fish.", opts:["Only P, because it has magical elements","Only Q, because it explains the origin of a real place","Both P and Q, because both have supernatural events","Only P, because it has a prince and princess","Neither, because they are both myths"], ans:"B" },
+  // 19-32: TP 11
+  { n:19, q:"What is the main purpose of this analytical exposition text?", opts:["To tell a story about a teenager who uses social media too much","To describe how social media platforms are designed","To argue that social media use among teenagers should be regulated","To compare different social media platforms for teenagers","To entertain readers with interesting facts about social media"], ans:"C" },
+  { n:20, q:"Which paragraph contains the THESIS of the text?", opts:["Paragraph [2]","Paragraph [3]","Paragraph [4]","Paragraph [1]","Paragraph [2] and [3]"], ans:"D" },
+  { n:21, q:"Which paragraph functions as the REITERATION in this text?", opts:["Paragraph [1]","Paragraph [2]","Paragraph [3]","Paragraph [4]","Paragraph [2] and [3]"], ans:"D" },
+  { n:22, q:"What is the main CLAIM of the text?", opts:["Social media is entertaining for teenagers.","Teenagers should be educated about technology.","Excessive social media use harms teenagers' academics and mental health.","Teenagers use social media mainly for studying.","Social media is a necessary tool for modern communication."], ans:"C" },
+  { n:23, q:"Which sentence serves as EVIDENCE to support the first argument?", opts:["Social media exposes teens to unrealistic beauty standards.","Schools and parents must set healthy digital boundaries.","Its excessive use brings more harm than good.","Students who use social media more than 3 hours daily score 15% lower on exams.","Social media has become inseparable from teenagers' lives."], ans:"D" },
+  { n:24, q:"The phrase 'Research shows...' in paragraph [2] is used as a persuasion technique to ...", opts:["entertain the reader with interesting facts","give a personal opinion about social media","add scientific credibility to the argument","tell a story about a student who failed","describe the physical effects of social media"], ans:"C" },
+  { n:25, q:"What does the word 'Furthermore' in paragraph [3] signal?", opts:["A contrast to the previous argument","An additional argument that supports the main claim","The conclusion of the whole text","A condition that must be fulfilled","An example that contradicts the thesis"], ans:"B" },
+  { n:26, q:"The argument in paragraph [2] can best be classified as ...", opts:["an emotional appeal using personal stories","a logical appeal using statistical data as evidence","an ethical appeal using the author's credibility","a narrative appeal using anecdotes","a comparative appeal using contrasting examples"], ans:"B" },
+  { n:27, q:"The argument in paragraph [3] about anxiety and low self-esteem primarily uses which persuasion technique?", opts:["Bandwagon — claiming everyone agrees","Statistics — using numbers to convince","Appeal to emotion — targeting readers' concern for youth well-being","Expert opinion — quoting a specialist","Repetition — saying the same thing multiple times"], ans:"C" },
+  { n:28, q:"Which persuasion technique is used when the author says 'Social media has become an inseparable part of teenagers' daily lives'?", opts:["False dilemma — presenting only two choices","Common ground — establishing a shared reality before presenting the argument","Expert opinion — referencing authority","Emotional blackmail — threatening the reader","Circular reasoning — repeating the conclusion as evidence"], ans:"B" },
+  { n:29, q:"Which of the following best describes the TYPE of argument used in the reiteration (paragraph [4])?", opts:["A new argument introducing fresh evidence","A counter-argument against the thesis","A reinforcement of the thesis with a call to action","A narrative that tells a personal story","A comparison between two different solutions"], ans:"C" },
+  { n:30, q:"How effective is the statistical evidence in paragraph [2] in supporting the author's claim?", opts:["Ineffective, because statistics are not relevant to social media","Ineffective, because the source of the research is not mentioned","Effective, because numbers always make an argument true","Effective, because it provides measurable data that directly supports the claim","Somewhat effective, but only for readers who already agree with the thesis"], ans:"D" },
+  { n:31, q:"What is a potential WEAKNESS of the argument presented in paragraph [3]?", opts:["It provides too many statistics without emotional appeal.","It focuses on the benefits of social media instead of the harms.","It makes broad claims about anxiety without citing specific research or evidence.","It uses narrative language that is not appropriate for exposition.","It contradicts the argument in paragraph [2]."], ans:"C" },
+  { n:32, q:"Overall, how would you evaluate the persuasive effectiveness of this text?", opts:["Very weak — it only restates the same idea without any evidence.","Moderately persuasive — it uses some evidence but lacks a clear structure.","Strong — it combines statistics, emotional appeals, and a clear structure to argue convincingly.","Weak — all arguments are based on personal opinions with no factual support.","Very strong — it covers every possible counterargument effectively."], ans:"C" },
+  // 33-45: TP 12
+  { n:33, q:"Which conjunction best fills the blank in sentence [2] to show an ADDITIONAL argument?", opts:["However","First of all","In contrast","On the other hand","Nevertheless"], ans:"B" },
+  { n:34, q:"The phrase 'This is supported by a study from the WHO' in sentence [4] serves as ...", opts:["the thesis of the text","the topic sentence of the paragraph","an evidence sentence that supports the previous argument","a new claim that contradicts sentence [3]","a transition to introduce a new topic"], ans:"C" },
+  { n:35, q:"Which conjunction best fills the blank in sentence [5] to signal the CONCLUSION or reiteration?", opts:["Furthermore","In addition","For example","In conclusion","Meanwhile"], ans:"D" },
+  { n:36, q:"Which sentence is the most appropriate TOPIC SENTENCE for a paragraph arguing that homework improves academic performance?", opts:["Many students do not like doing homework at home.","Homework has been a part of the school system for centuries.","Regular homework assignments strengthen students' understanding and retention of lessons.","Teachers often give too much homework to their students.","Students should be allowed to choose whether they do homework or not."], ans:"C" },
+  { n:37, q:"A student writes: 'Online learning is effective. It is good. Students like it.' What is the MAIN problem with this argument?", opts:["The argument uses too many technical words.","The argument is too long and repetitive.","The argument lacks specific evidence and supporting details.","The argument uses the wrong type of conjunction.","The argument is written in the wrong tense."], ans:"C" },
+  { n:38, q:"Which sentence would be the most relevant EVIDENCE for the claim 'Reading improves vocabulary'?", opts:["Many people enjoy reading novels in their free time.","Libraries provide a wide range of books for all ages.","A study by Cambridge University found that students who read 20 minutes daily learn up to 1.8 million new words per year.","Reading is an important skill that all students must master.","Teachers encourage students to read as many books as possible."], ans:"C" },
+  { n:39, q:"Which sentence is the most appropriate CONCLUDING sentence for an exposition arguing for stricter plastic bag regulations?", opts:["Plastic bags are used every day by millions of people around the world.","Some countries have already started reducing plastic bag use.","For the reasons above, banning plastic bags is the most practical step toward a cleaner environment.","However, some people argue that plastic bags are still necessary.","In addition, plastic bags are cheaper to produce than alternatives."], ans:"C" },
+  { n:40, q:"Sentence [2] uses 'However' to connect with sentence [1]. This is a cohesion error because ...", opts:["'However' is too formal for this type of text.","'However' signals contrast, but sentence [2] actually supports sentence [1].","'However' should only be used in narrative texts.","'However' is placed incorrectly at the start of the sentence.","'However' makes the text too persuasive."], ans:"B" },
+  { n:41, q:"Which conjunction should replace 'However' in sentence [2] to correct the cohesion error?", opts:["On the other hand","In contrast","First of all","Despite this","Nevertheless"], ans:"C" },
+  { n:42, q:"Sentence [4] disrupts the COHERENCE of the text because ...", opts:["It is written in passive voice.","It uses 'Therefore' incorrectly.","It introduces an irrelevant idea about tradition instead of building on the argument.","It contradicts the thesis stated in sentence [1].","It repeats the same idea as sentence [3]."], ans:"C" },
+  { n:43, q:"From the perspective of TEXT STRUCTURE, what is the main weakness of this exposition?", opts:["It is too long and contains too many arguments.","It lacks a clear thesis, developed arguments, and supporting evidence.","It uses too many technical terms that are hard to understand.","It uses too many conjunctions, making it confusing.","It has a strong thesis but a weak conclusion."], ans:"B" },
+  { n:44, q:"Which revision would MOST improve the quality of the argument in sentence [2]?", opts:["Change it to: 'English is used in some countries.'","Change it to: 'English is the language of the internet, international business, and science, making it indispensable in the modern world.'","Change it to: 'I believe English is everywhere in our daily life.'","Remove it entirely and replace with a personal anecdote.","Change it to: 'Many people think English is important.'"], ans:"B" },
+  { n:45, q:"Overall, which evaluation BEST describes the quality of this analytical exposition text?", opts:["Excellent — it is concise, clear, and well-structured.","Good — it has a thesis but needs more examples.","Poor — it presents opinions without evidence, lacks argument development, and uses repetitive language.","Adequate — it follows the correct structure but is slightly too long.","Strong — it persuades the reader effectively with emotional language."], ans:"C" },
+  // 46-50: ESSAY
+  { n:46, type:"essay", q:"Write a short personal narrative (minimum 5 sentences in English) about a memorable experience you have had. Use simple past tense and at least THREE time connectives (e.g., first, then, after that, finally). Your story must include: who was involved, where it happened, what you did, and how you felt.", rubrik:"Rubrik: Penggunaan past tense (25%), time connectives (25%), kelengkapan informasi (25%), kelancaran bahasa (25%)." },
+  { n:47, type:"essay", q:"Based on the fable above, answer the following questions in English:\n   a) Identify the orientation, complication, and resolution of the story.\n   b) What is the moral value of this fable? Explain in your own words.\n   c) What storytelling technique does the author use to convey the moral lesson? Give evidence from the text.", rubrik:"Rubrik: Identifikasi struktur (30%), moral value (30%), teknik penceritaan + bukti teks (40%)." },
+  { n:48, type:"essay", q:"Read the analytical exposition text above and answer in English:\n   a) What is the thesis of this text? State it in your own words.\n   b) Identify TWO persuasion techniques used by the author and give evidence from the text for each.\n   c) Evaluate the overall effectiveness of the arguments. Is the text persuasive? Why or why not? Give at least TWO reasons.", rubrik:"Rubrik: Identifikasi thesis (20%), teknik persuasi + bukti (40%), evaluasi kritis beralasan (40%)." },
+  { n:49, type:"essay", q:"Write ONE well-developed argument paragraph in English about the following topic:\n   Topic: 'Students should be encouraged to join extracurricular activities at school.'\n   Your paragraph MUST include:\n   • A clear topic sentence (your claim)\n   • At least ONE specific piece of evidence or example\n   • A concluding sentence that restates the argument\n   • Appropriate cohesive devices (conjunctions, transitions)", rubrik:"Rubrik: Topic sentence (25%), bukti/contoh spesifik (30%), kohesi dan koherensi (25%), simpulan (20%)." },
+  { n:50, type:"essay", q:"Create an OUTLINE (kerangka) for a complete analytical exposition text in English on the following topic:\n   Topic: 'Using public transportation is better than using private vehicles.'\n   Your outline must include:\n   • Thesis statement (1 sentence)\n   • Argument 1: topic sentence + 1 piece of evidence + persuasion technique used\n   • Argument 2: topic sentence + 1 piece of evidence + persuasion technique used\n   • Reiteration: concluding statement + call to action (1–2 sentences)\n   Note: You do NOT need to write the full text — only the structured outline.", rubrik:"Rubrik: Thesis (20%), Argumen 1 lengkap (25%), Argumen 2 lengkap (25%), Reiteration (15%), Teknik persuasi (15%)." }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  nama: "", kelas: "", tanggal: "",
+  currentQ: 0,
+  answers: {}, // PG: "A"-"E"; Essay: string
+  timerSeconds: 90 * 60,
+  timerInterval: null,
+  timeExpired: false,
+  startTime: null
+};
+
+// ============================================================
+// LOGIN
+// ============================================================
+function startExam() {
+  const nama = document.getElementById("inputNama").value.trim();
+  const kelas = document.getElementById("inputKelas").value;
+  const tanggal = document.getElementById("inputTanggal").value;
+  if (!nama) { alert("Nama tidak boleh kosong!"); return; }
+  if (!kelas) { alert("Pilih kelas terlebih dahulu!"); return; }
+  if (!tanggal) { alert("Pilih tanggal ujian!"); return; }
+
+  state.nama = nama; state.kelas = kelas; state.tanggal = tanggal;
+  state.startTime = new Date();
+
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("examPage").style.display = "flex";
+  document.getElementById("studentBadge").textContent = nama + " — " + kelas;
+
+  buildQnumPanel();
+  renderQuestion(0);
+  startTimer();
+}
+
+// ============================================================
+// TIMER
+// ============================================================
+function startTimer() {
+  updateTimerDisplay();
+  state.timerInterval = setInterval(() => {
+    state.timerSeconds--;
+    updateTimerDisplay();
+    if (state.timerSeconds <= 0) {
+      clearInterval(state.timerInterval);
+      onTimeExpired();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(state.timerSeconds / 60);
+  const s = state.timerSeconds % 60;
+  document.getElementById("timerText").textContent = String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
+  const wrap = document.getElementById("timerWrap");
+  if (state.timerSeconds <= 300) { wrap.classList.add("urgent"); }
+  else { wrap.classList.remove("urgent"); }
+}
+
+function onTimeExpired() {
+  state.timeExpired = true;
+  // Force to question 50
+  renderQuestion(49); // index 49 = question 50
+  // Disable all navigation except finish
+  document.getElementById("btnPrev").disabled = true;
+  document.getElementById("btnNext").disabled = true;
+  document.getElementById("btnFinish").style.display = "block";
+  // Disable all qnum buttons except 50
+  document.querySelectorAll(".qnum-btn").forEach((btn, i) => {
+    if (i !== 49) btn.disabled = true;
+  });
+  showModal("⏰", "Waktu Habis!", "Waktu ujian telah habis. Anda hanya dapat mengisi soal No. 50 dan kemudian mengakhiri ujian.", false, null, "Tutup", closeModal);
+}
+
+// ============================================================
+// BUILD QUESTION NUMBER PANEL
+// ============================================================
+function buildQnumPanel() {
+  const container = document.getElementById("qnumScroll");
+  container.innerHTML = "";
+
+  // PG section
+  const pgLabel = document.createElement("div");
+  pgLabel.className = "qnum-section-label";
+  pgLabel.textContent = "Pilihan Ganda (1–45)";
+  container.appendChild(pgLabel);
+
+  const pgGrid = document.createElement("div");
+  pgGrid.className = "qnum-grid";
+  for (let i = 0; i < 45; i++) {
+    const btn = document.createElement("button");
+    btn.className = "qnum-btn";
+    btn.textContent = i + 1;
+    btn.dataset.idx = i;
+    btn.onclick = () => navigateTo(i);
+    pgGrid.appendChild(btn);
+  }
+  container.appendChild(pgGrid);
+
+  // Essay section
+  const esLabel = document.createElement("div");
+  esLabel.className = "qnum-section-label";
+  esLabel.style.marginTop = "8px";
+  esLabel.textContent = "Essay (46–50)";
+  container.appendChild(esLabel);
+
+  const esGrid = document.createElement("div");
+  esGrid.className = "qnum-grid";
+  for (let i = 45; i < 50; i++) {
+    const btn = document.createElement("button");
+    btn.className = "qnum-btn essay";
+    btn.textContent = i + 1;
+    btn.dataset.idx = i;
+    btn.onclick = () => navigateTo(i);
+    esGrid.appendChild(btn);
+  }
+  container.appendChild(esGrid);
+}
+
+function updateQnumPanel() {
+  const btns = document.querySelectorAll(".qnum-btn");
+  btns.forEach((btn, i) => {
+    btn.classList.remove("current", "answered");
+    if (i === state.currentQ) btn.classList.add("current");
+    const q = questions[i];
+    if (q.type === "essay") {
+      if (state.answers[i] && state.answers[i].trim().length > 0) btn.classList.add("answered");
+    } else {
+      if (state.answers[i]) btn.classList.add("answered");
+    }
+  });
+}
+
+// ============================================================
+// RENDER QUESTION
+// ============================================================
+function renderQuestion(idx) {
+  state.currentQ = idx;
+  const q = questions[idx];
+
+  // Stimulus
+  const stimArea = document.getElementById("stimulusArea");
+  const stimulus = getStimulus(q.n);
+  if (stimulus) {
+    stimArea.innerHTML = `<div class="stimulus-label">📄 ${stimulus.label}</div><div class="stimulus-text">${stimulus.text.replace(/\n/g,"<br>")}</div>`;
+  } else {
+    stimArea.innerHTML = `<div class="no-stimulus">📄 Tidak ada teks pemantik untuk soal ini</div>`;
+  }
+
+  // Question text
+  document.getElementById("questionTextArea").innerHTML = `
+    <div class="question-number-badge">Soal ${q.n} dari 50</div>
+    <div class="question-text">${q.q.replace(/\n/g,"<br>")}</div>
+  `;
+
+  // Options or Essay
+  const optArea = document.getElementById("optionsArea");
+  if (q.type === "essay") {
+    optArea.innerHTML = "";
+    // Show essay in optArea, keep qbodyArea structure
+    const saved = state.answers[idx] || "";
+    optArea.innerHTML = `
+      <div class="essay-prompt">✍️ Tulis jawaban Anda dalam Bahasa Inggris di bawah ini:</div>
+      <div class="essay-rubric">📊 ${q.rubrik}</div>
+      <textarea class="essay-textarea" id="essayInput" placeholder="Ketik jawaban essay Anda di sini..." oninput="saveEssay(${idx})">${saved}</textarea>
+    `;
+  } else {
+    const labels = ["A","B","C","D","E"];
+    optArea.innerHTML = q.opts.map((opt, i) => `
+      <button class="option-btn ${state.answers[idx] === labels[i] ? 'selected' : ''}"
+        onclick="selectAnswer(${idx}, '${labels[i]}')">
+        <div class="option-label">${labels[i]}</div>
+        <div class="option-text">${opt}</div>
+      </button>
+    `).join("");
+  }
+
+  // Navigation
+  document.getElementById("btnPrev").disabled = (idx === 0) || state.timeExpired;
+  document.getElementById("btnNext").style.display = (idx === 49) ? "none" : "block";
+  if (!state.timeExpired) {
+    document.getElementById("btnFinish").style.display = (idx === 49) ? "block" : "none";
+  }
+  document.getElementById("navInfo").textContent = `Soal ${idx+1} dari 50`;
+
+  updateQnumPanel();
+}
+
+function selectAnswer(idx, label) {
+  if (state.timeExpired && idx !== 49) return;
+  state.answers[idx] = label;
+  renderQuestion(idx);
+}
+
+function saveEssay(idx) {
+  const ta = document.getElementById("essayInput");
+  if (ta) state.answers[idx] = ta.value;
+  updateQnumPanel();
+}
+
+function navigate(dir) {
+  const next = state.currentQ + dir;
+  if (next >= 0 && next < 50) navigateTo(next);
+}
+
+function navigateTo(idx) {
+  if (state.timeExpired && idx !== 49) return;
+  // Save essay if leaving essay question
+  const q = questions[state.currentQ];
+  if (q.type === "essay") {
+    const ta = document.getElementById("essayInput");
+    if (ta) state.answers[state.currentQ] = ta.value;
+  }
+  renderQuestion(idx);
+}
+
+// ============================================================
+// FINISH / CONFIRM
+// ============================================================
+function confirmFinish() {
+  const answered = Object.keys(state.answers).filter(k => {
+    const q = questions[parseInt(k)];
+    if (q.type === "essay") return state.answers[k] && state.answers[k].trim().length > 0;
+    return !!state.answers[k];
+  }).length;
+  const unanswered = 50 - answered;
+
+  if (unanswered > 0 && !state.timeExpired) {
+    showModal("⚠️", "Ada Soal Belum Dijawab", `Masih ada <strong>${unanswered} soal</strong> yang belum dijawab. Yakin ingin mengakhiri ujian?`, true, submitExam, "Batal", closeModal);
+  } else {
+    showModal("✅", "Akhiri Ujian", "Apakah Anda yakin ingin mengakhiri dan mengirimkan jawaban?", true, submitExam, "Batal", closeModal);
+  }
+}
+
+// ============================================================
+// SUBMIT
+// ============================================================
+function submitExam() {
+  closeModal();
+  clearInterval(state.timerInterval);
+
+  // Save last essay if any
+  const q = questions[state.currentQ];
+  if (q.type === "essay") {
+    const ta = document.getElementById("essayInput");
+    if (ta) state.answers[state.currentQ] = ta.value;
+  }
+
+  // Calculate PG score
+  let correct = 0;
+  for (let i = 0; i < 45; i++) {
+    if (state.answers[i] && state.answers[i] === questions[i].ans) correct++;
+  }
+  const pgScore = Math.round((correct / 45) * 100);
+  const essayAnswered = [45,46,47,48,49].filter(i => state.answers[i] && state.answers[i].trim().length > 0).length;
+
+  const now = new Date();
+  const timeStr = now.toLocaleTimeString("id-ID");
+
+  // Show result page
+  document.getElementById("examPage").style.display = "none";
+  document.getElementById("resultPage").style.display = "block";
+  document.getElementById("scoreNum").textContent = pgScore;
+  document.getElementById("statBenar").querySelector(".val").textContent = correct;
+  document.getElementById("statSalah").querySelector(".val").textContent = 45 - correct;
+  document.getElementById("statEssay").querySelector(".val").textContent = essayAnswered + "/5";
+  document.getElementById("resNama").textContent = state.nama;
+  document.getElementById("resKelas").textContent = state.kelas;
+  document.getElementById("resTanggal").textContent = state.tanggal;
+  document.getElementById("resWaktu").textContent = timeStr;
+
+  // Send to Google Sheets
+  sendToSheets(correct, pgScore, essayAnswered, timeStr);
+}
+
+// ============================================================
+// GOOGLE SHEETS
+// ============================================================
+function sendToSheets(correct, pgScore, essayAnswered, timeStr) {
+  const labels = ["A","B","C","D","E"];
+
+  // Build answers string for PG
+  const pgAnswers = [];
+  for (let i = 0; i < 45; i++) {
+    pgAnswers.push(state.answers[i] || "-");
+  }
+  const essayAnswers = [];
+  for (let i = 45; i < 50; i++) {
+    essayAnswers.push(state.answers[i] || "");
+  }
+
+  const payload = {
+    timestamp: new Date().toISOString(),
+    nama: state.nama,
+    kelas: state.kelas,
+    tanggal: state.tanggal,
+    waktu_selesai: timeStr,
+    nilai_pg: pgScore,
+    benar: correct,
+    salah: 45 - correct,
+    essay_dijawab: essayAnswered,
+    pg_answers: pgAnswers.join(","),
+    essay_46: essayAnswers[0],
+    essay_47: essayAnswers[1],
+    essay_48: essayAnswers[2],
+    essay_49: essayAnswers[3],
+    essay_50: essayAnswers[4]
+  };
+
+  fetch(SHEETS_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    document.getElementById("sheetsStatus").className = "sheets-status";
+    document.getElementById("sheetsStatus").innerHTML = "✅ Data berhasil dikirim ke Google Sheets!";
+  }).catch(err => {
+    document.getElementById("sheetsStatus").className = "sheets-status error";
+    document.getElementById("sheetsStatus").innerHTML = "❌ Gagal mengirim ke Google Sheets. Hubungi pengawas ujian.";
+  });
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function showModal(icon, title, msg, showCancel, onConfirm, cancelTxt, onCancel) {
+  document.getElementById("modalIcon").textContent = icon;
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalMsg").innerHTML = msg;
+  document.getElementById("modalOverlay").style.display = "flex";
+  const cancelBtn = document.getElementById("modalCancel");
+  const confirmBtn = document.getElementById("modalConfirm");
+  cancelBtn.textContent = cancelTxt || "Batal";
+  cancelBtn.style.display = showCancel ? "block" : "none";
+  confirmBtn.onclick = onConfirm || closeModal;
+  cancelBtn.onclick = onCancel || closeModal;
+  if (!showCancel) {
+    confirmBtn.textContent = "OK";
+    confirmBtn.style.flex = "1";
+  } else {
+    confirmBtn.textContent = "Ya, Akhiri";
+    confirmBtn.style.flex = "1";
+  }
+}
+
+function closeModal() {
+  document.getElementById("modalOverlay").style.display = "none";
+}
+
+// Set today's date as default
+document.getElementById("inputTanggal").valueAsDate = new Date();
+</script>
+
+<!-- =====================================================================
+PETUNJUK SETUP GOOGLE SHEETS
+========================================================================
+1. Buka Google Sheets baru, beri nama: "Hasil CBT ASAS 2026"
+
+2. Buat header di baris 1:
+   A: Timestamp | B: Nama | C: Kelas | D: Tanggal | E: Waktu Selesai
+   F: Nilai PG | G: Benar | H: Salah | I: Essay Dijawab | J: Jawaban PG
+   K: Essay 46 | L: Essay 47 | M: Essay 48 | N: Essay 49 | O: Essay 50
+
+3. Buka Extensions → Apps Script, paste kode berikut:
+
+function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.timestamp, data.nama, data.kelas, data.tanggal, data.waktu_selesai,
+    data.nilai_pg, data.benar, data.salah, data.essay_dijawab, data.pg_answers,
+    data.essay_46, data.essay_47, data.essay_48, data.essay_49, data.essay_50
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({status:"ok"}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+4. Klik Deploy → New Deployment → Web App
+   - Execute as: Me
+   - Who has access: Anyone
+   Salin URL deployment
+
+5. Ganti nilai SHEETS_URL di script dengan URL deployment Anda
+
+===================================================================== -->
+</body>
+</html>
